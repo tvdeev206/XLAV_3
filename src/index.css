@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Luminous daylight studio canvas */
+.bg-bright-studio {
+  background-color: #f8fbff;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 6%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
+    radial-gradient(at 50% 95%, rgba(45, 212, 191, 0.11) 0px, transparent 55%);
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanline 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.45);
+}
+
+/* Bright airy checkerboard pattern for image stage */
+.bg-checkerboard {
+  background-color: #f4f9ff;
+  background-image:
+    linear-gradient(45deg, rgba(56, 189, 248, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(56, 189, 248, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(56, 189, 248, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(56, 189, 248, 0.08) 75%);
+  background-size: 22px 22px;
+  background-position: 0 0, 0 11px, 11px -11px, -11px 0px;
+}
+
+.dark .bg-checkerboard {
+  background-color: #0f172a;
+}
